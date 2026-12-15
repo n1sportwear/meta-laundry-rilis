@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "build": 10000,
+  "apk": "https://github.com/n1sportwear/meta-laundry-rilis/releases/download/v1.0.0/meta-laundry.apk",
+  "sha256": "0b2bbdfa54bf54accb21a883cce2a9493159654902d2e70db470d8c0c80535ce",
+  "notes": "Versi pertama: catat pelanggan, transaksi, bon, nota WhatsApp, laporan, dan ekspor Excel."
+}
