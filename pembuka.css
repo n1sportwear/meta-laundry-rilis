@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; background: #FAF9F8; overscroll-behavior: none; }
+#pembuka {
+  position: fixed; inset: 0; z-index: 1; background: #FAF9F8; color: #55616E;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; font: 500 16px/1.5 -apple-system, system-ui, sans-serif;
+}
+#pembuka[hidden], #ulang[hidden] { display: none; }
+#pesan { margin: 24px 0; max-width: 300px; }
+#ulang {
+  min-height: 52px; padding: 0 32px; border: 0; border-radius: 14px;
+  background: #1D4878; color: #fff; font: inherit; font-weight: 700;
+}
