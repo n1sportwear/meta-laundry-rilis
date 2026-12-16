@@ -1,0 +1,28 @@
+# APK masuk lewat cabang "kiriman". Terbitkan dulu APK-nya, baru umumkan versinya.
+name: Terbit
+on:
+  push: { branches: [kiriman] }
+permissions: { contents: write }
+concurrency: { group: terbit, cancel-in-progress: false }
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set -euo pipefail
+          v="v$(jq -r .version version.json)"
+          [ "$(sha256sum meta-laundry.apk | cut -d' ' -f1)" = "$(jq -r .sha256 version.json)" ]
+          cp meta-laundry.apk version.json README.md "$RUNNER_TEMP/"
+          git fetch -q origin main && git checkout -q -f -B main origin/main
+          gh release view "$v" > /dev/null 2>&1 || gh release create "$v" --target main \
+            --title "Meta Laundry $v" --notes "$(jq -r .notes "$RUNNER_TEMP/version.json")"
+          gh release upload "$v" "$RUNNER_TEMP/meta-laundry.apk" --clobber
+          cp "$RUNNER_TEMP/version.json" "$RUNNER_TEMP/README.md" .
+          git config user.name "Meta Laundry Rilis"
+          git config user.email "rilis@users.noreply.github.com"
+          git add version.json README.md
+          git diff --cached --quiet || { git commit -q -m "Umumkan $v"; git push -q origin main; }
