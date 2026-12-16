@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "build": 10000,
-  "apk": "https://github.com/n1sportwear/meta-laundry-rilis/releases/download/v1.0.0/meta-laundry.apk",
-  "sha256": "0b2bbdfa54bf54accb21a883cce2a9493159654902d2e70db470d8c0c80535ce",
-  "notes": "Versi pertama: catat pelanggan, transaksi, bon, nota WhatsApp, laporan, dan ekspor Excel."
+  "version": "1.0.1",
+  "build": 10001,
+  "apk": "https://github.com/n1sportwear/meta-laundry-rilis/releases/download/v1.0.1/meta-laundry.apk",
+  "sha256": "957a1adad0f238fbd4129b53bbc57357c0b064c10e21c672fdf7d031cbc69fee",
+  "notes": "Perbaikan: login pertama owner lebih lancar, harga tidak bisa tertimpa tanpa sengaja, akun yang sudah ada bisa didaftarkan sebagai karyawan, dan email salah ketik langsung ketahuan."
 }
